@@ -176,6 +176,9 @@ p { margin: 0; }
 
 /* Contact */
 .contact { padding-block: clamp(3rem, 7vw, 5rem); }
+.contact-inner { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.contact-photo { margin: 0 0 14px 14px; }
+.contact-photo img { width: 100%; border-radius: 6px; box-shadow: -14px 14px 0 var(--lavender); }
 .contact h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; letter-spacing: -0.015em; }
 .contact p { margin-top: 0.75rem; color: var(--muted); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: 1.125rem; }
@@ -205,6 +208,8 @@ p { margin: 0; }
   .std:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--rule); }
   .std:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 0.5rem; }
   .services, .projects { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .contact-photo { max-width: 12rem; }
   .timeline li { grid-template-columns: 1fr; }
   .timeline .when { grid-row: auto; }
 }
