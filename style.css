@@ -1,14 +1,16 @@
 /* Christian Abraham Putra, portfolio
-   Palette: audit paper, ink, stamp blue, one highlighter mark. */
+   Palette taken from the portrait: the dusty rose studio wall, the black suit,
+   and the lavender shirt (deepened to plum so it reads as text). */
 :root {
-  --paper: #f5f6f2;
-  --band: #e8ebf3;
-  --ink: #1d2433;
-  --muted: #535b6b;
-  --rule: #cdd2d8;
-  --stamp: #2b3a9e;
-  --stamp-dark: #1f2b78;
-  --marker: #efe36a;
+  --paper: #f8f1ee;
+  --band: #e6c4b8;
+  --ink: #221a1b;
+  --muted: #5e4d4a;
+  --rule: #e0cdc6;
+  --stamp: #4a3f78;
+  --stamp-dark: #372e5c;
+  --lavender: #d6c8e9;
+  --marker: #d6c8e9;
 
   --font: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --measure: 66ch;
@@ -65,12 +67,12 @@ p { margin: 0; }
 /* Intro */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
   gap: clamp(2rem, 5vw, 4rem);
-  align-items: end;
-  padding-top: clamp(3rem, 8vw, 6rem);
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 6vw, 5rem);
 }
-.intro-text { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.intro-text { padding-bottom: 0; }
 .intro h1 {
   font-size: clamp(1rem, 1.4vw, 1.125rem);
   font-weight: 600;
@@ -100,10 +102,11 @@ p { margin: 0; }
 .btn.primary { background: var(--stamp); border-color: var(--stamp); color: var(--paper); }
 .btn.primary:hover { background: var(--stamp-dark); border-color: var(--stamp-dark); }
 
-.portrait img { width: 100%; filter: grayscale(1) contrast(1.02); }
+.portrait { margin: 0 14px 14px 0; }
+.portrait img { width: 100%; border-radius: 6px; box-shadow: 14px 14px 0 var(--lavender); }
 
 /* Standards band: the one bold element */
-.standards { background: var(--band); border-block: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.standards { --rule: #cfa596; background: var(--band); border-block: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .standards h2 { font-size: 1.0625rem; font-weight: 600; color: var(--muted); }
 .std-list {
   list-style: none; margin: 1.75rem 0 0; padding: 0;
@@ -194,7 +197,7 @@ p { margin: 0; }
 @media (max-width: 640px) {
   .intro { grid-template-columns: 1fr; align-items: start; }
   .intro-text { padding-bottom: 0; }
-  .portrait { max-width: 15rem; }
+  .portrait { max-width: 16rem; }
   .top nav a:nth-child(1) { display: none; }
   .std-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .std-code { font-size: clamp(1.5rem, 8.5cqi, 3rem); }
