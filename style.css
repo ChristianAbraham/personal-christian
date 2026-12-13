@@ -107,7 +107,7 @@ p { margin: 0; }
 .standards h2 { font-size: 1.0625rem; font-weight: 600; color: var(--muted); }
 .std-list {
   list-style: none; margin: 1.75rem 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 2px solid var(--stamp);
   container-type: inline-size;
 }
@@ -117,10 +117,12 @@ p { margin: 0; }
   min-width: 0;
 }
 .std + .std { padding-left: 0.75rem; border-left: 1px solid var(--rule); }
+.std:nth-child(4n+1) { padding-left: 0; border-left: 0; }
+.std:nth-child(n+5) { border-top: 1px solid var(--rule); margin-top: 0.5rem; }
 .std-body { font-size: 0.875rem; font-weight: 600; color: var(--stamp); }
 .std-code {
   /* Sized to the list's width so the longest code (20000-1) always fits its column */
-  font-size: clamp(1.75rem, 3.5cqi, 3.4rem);
+  font-size: clamp(1.75rem, 4.3cqi, 3.6rem);
   font-variant-numeric: tabular-nums;
   font-weight: 800; line-height: 1; letter-spacing: -0.035em;
   color: var(--stamp); margin-block: 0.15rem 0.6rem;
@@ -182,7 +184,8 @@ p { margin: 0; }
 @media (max-width: 900px) {
   .std-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .std-code { font-size: clamp(1.75rem, 5.8cqi, 3.6rem); }
-  .std:nth-child(4) { padding-left: 0; border-left: 0; }
+  .std:nth-child(5) { padding-left: 0.75rem; border-left: 1px solid var(--rule); }
+  .std:nth-child(3n+1) { padding-left: 0; border-left: 0; }
   .std:nth-child(n+4) { border-top: 1px solid var(--rule); margin-top: 0.5rem; }
   .block { grid-template-columns: 1fr; }
 }
